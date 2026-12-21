@@ -11,6 +11,10 @@
   }
   const p = P[idx], prev = P[idx - 1], next = P[idx + 1];
   let isMM = localStorage.getItem('pphn_lang') === 'mm';
+  let projectPhotos = [];
+  let photosLoaded = false;
+  let hasCover = false;
+  let photoLoadError = false;
   const L = (en, mm) => (isMM && mm) ? mm : en;
   const pad = n => String(n).padStart(2, '0');
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -28,21 +32,51 @@
     return `<div class="video reveal" data-id="${esc(v.id)}" role="button" tabindex="0" aria-label="Play video" style="background-image:url(https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg)"><span class="play">▶</span><span class="vt">${esc(v.title || 'Watch')}</span></div>`;
   }
 
+  async function loadProjectPhotos() {
+    const url = `https://api.github.com/repos/pphn/pphn.github.io/contents/photos/projects/${encodeURIComponent(p.slug)}?ref=main`;
+    try {
+      const response = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
+      if (!response.ok) throw new Error(`GitHub photo listing failed (${response.status})`);
+      const files = await response.json();
+      if (!Array.isArray(files)) throw new Error('GitHub returned an invalid photo listing');
+      hasCover = files.some(file => file.type === 'file' && file.name === 'cover.jpg');
+      projectPhotos = files
+        .filter(file => file.type === 'file' && typeof file.name === 'string')
+        .map(file => {
+          const match = file.name.match(/^([1-9]\d*)\.jpg$/i);
+          return match ? { number: Number(match[1]), filename: file.name } : null;
+        })
+        .filter(photo => photo && Number.isSafeInteger(photo.number))
+        .sort((a, b) => a.number - b.number);
+    } catch (error) {
+      console.error(`Unable to load photos for project "${p.slug}"`, error);
+      photoLoadError = true;
+    }
+    photosLoaded = true;
+    render();
+  }
+
   function render() {
     const base = 'photos/projects/' + p.slug + '/';
-    const n = typeof p.photos === 'number' ? p.photos : 6;
     const sizes = ['full', 'half', 'half', 'third', 'third', 'third'];
-    const figs = Array.from({ length: n }, (_, k) => {
-      const cap = (p.captions && p.captions[k]) || '';
-      return `<figure class="fig s-${sizes[k % sizes.length]} reveal" data-k="${k}" data-cap="${esc(cap)}">${ph(base + (k + 1) + '.jpg', cap || `${p.name} — photo ${k + 1}`)}${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`;
+    const figs = projectPhotos.map((photo, k) => {
+      const cap = (p.captions && p.captions[photo.number - 1]) || '';
+      return `<figure class="fig s-${sizes[k % sizes.length]} reveal" data-k="${photo.number}" data-cap="${esc(cap)}">${ph(base + photo.filename, cap || `${p.name} — photo ${photo.number}`)}${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`;
     }).join('');
+    const photoStatus = photoLoadError
+      ? `<p class="photo-state" role="alert">${L('Unable to load the project photo list. Reload this page to try again.', 'ပရောဂျက်ဓာတ်ပုံစာရင်းကို ဖွင့်မရပါ။ ထပ်မံကြိုးစားရန် ဤစာမျက်နှာကို ပြန်ဖွင့်ပါ။')}</p>`
+      : !photosLoaded
+        ? `<p class="photo-state" role="status">${L('Loading project photos…', 'ပရောဂျက်ဓာတ်ပုံများကို ဖွင့်နေသည်…')}</p>`
+        : projectPhotos.length === 0
+          ? `<p class="photo-state">${L('No project photos yet. Upload 1.jpg, 2.jpg, and so on to this project’s folder.', 'ပရောဂျက်ဓာတ်ပုံ မရှိသေးပါ။ ဤဖိုလ်ဒါထဲသို့ 1.jpg၊ 2.jpg စသည်ဖြင့် တင်ပါ။')}</p>`
+          : '';
     const links = (p.links || []).map(l => l.url
       ? `<a href="${l.url}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`
       : `<span style="opacity:.55">${esc(l.label)}</span>`).join('<br>') || '—';
 
     app.innerHTML = `
     <header class="hero" style="--focus:${p.focus || 'center'}">
-      ${ph(base + 'cover.jpg', p.name, true)}
+      ${photosLoaded && hasCover ? ph(base + 'cover.jpg', p.name, true) : ''}
       <div class="hero-in">
         <div class="ch">${L('CHAPTER', 'အခန်း')} ${pad(idx + 1)} / ${pad(P.length)}</div>
         <h1>${esc(p.name)}</h1>
@@ -64,7 +98,7 @@
         <aside class="aside"><h3>${L('Themes', 'အကြောင်းအရာများ')}</h3><div class="chips">${(p.themes || []).map(t => `<span>${esc(t)}</span>`).join('')}</div></aside>
       </div>
       ${videoBlock()}
-      <section class="seq">${figs}</section>
+      <section class="seq">${figs}${photoStatus}</section>
       <nav class="pager">
         ${prev
           ? `<a class="pg" href="${prev.slug}.html"><small>← ${L('Previous', 'ယခင်')} · ${prev.year}</small><b>${esc(prev.name)}</b></a>`
@@ -175,4 +209,5 @@
   });
 
   applyLang(); // first render
+  loadProjectPhotos();
 })();

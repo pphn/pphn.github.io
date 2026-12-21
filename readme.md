@@ -61,9 +61,9 @@ python -m http.server 8000
 
 | I want to… | Edit |
 |---|---|
-| Change a project's text, links, captions or photo count | `js/projects-data.js` |
+| Change a project's text, links or captions | `js/projects-data.js` |
 | Add or replace a gallery photo | the `PHOTOS` array in `index.html`, plus the file in `photos/` |
-| Add photos to a project | `photos/projects/<slug>/` (name them `1.jpg`, `2.jpg` … and set `cover.jpg`) |
+| Add photos to a project | Upload `cover.jpg` and numbered files (`1.jpg`, `2.jpg`, `3.jpg` …) to `photos/projects/<slug>/` |
 | Change Burmese text | the `data-mm="..."` attributes in the HTML |
 | Update the contact email | `EMAIL` near the top of the script in `index.html` |
 
@@ -75,6 +75,8 @@ python -m http.server 8000
 - Size: about 2000–2400 px on the long edge, under ~500 KB each where possible
 - File names: lowercase, with hyphens, no spaces (`golden-door.jpg`)
 - File names are **case-sensitive on GitHub Pages**: `Golden-Door.jpg` is not `golden-door.jpg`
+- Project detail pages automatically list `1.jpg`, `2.jpg`, `3.jpg` and so on from the matching `photos/projects/<slug>/` folder using GitHub's API. Upload the next number to `main` to add a photo; no code or photo-count edits are needed. `cover.jpg` is used as the project page's hero image and is not included in the numbered sequence.
+- `.gitkeep` is an empty placeholder file that keeps an otherwise empty folder in GitHub. Git does not store empty folders. Leave it in place or remove it after uploading photos; it is not displayed as a photo.
 
 ## Deploy (GitHub Pages)
 

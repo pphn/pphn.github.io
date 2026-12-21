@@ -1,6 +1,6 @@
 /* js/projects-data.js — single source of truth for the 7 main projects.
-   photos   : how many photos you have in photos/projects/<slug>/ (named 1.jpg, 2.jpg …)
-   captions : optional, one text per photo, same order. Empty = no caption.
+   Project photos are discovered from photos/projects/<slug>/ at runtime.
+   captions : optional, one text per numbered photo, same order. Empty = no caption.
               Tip: say WHERE and WHEN, e.g. "Inya Lake, Yangon — night, 2019".
    video    : paste the YouTube video ID (the part after v=) to show an embedded player.
    focus    : where to anchor the cover photo, e.g. 'center 30%' to keep a subject in frame. */
@@ -17,7 +17,7 @@
       taglineMM: 'လူတိုင်း အိပ်ပျော်နေချိန် နာရီများမှ ဓာတ်ပုံများ။',
       quote: 'The nights became my own world.',
       themes: ['night', 'solitude', 'sleeplessness'],
-      focus: 'center', photos: 8, captions: [],
+      focus: 'center', captions: [],
       video: { id: '', title: '2019 Edition' },
       links: [{ label: '2019 Edition · YouTube', url: YT }], // TODO exact video URL
       smm: '',
@@ -40,7 +40,7 @@ Need a reason to survive?`
       taglineMM: 'ခွင့်လွှတ်ခြင်း၊ တိတ်ဆိတ်မှုနှင့် မှတ်ဉာဏ်ကျန်ရစ်သည်များအကြောင်း ဓာတ်ပုံစီးရီး။',
       quote: 'I do forgive others, but not myself.',
       themes: ['memory', 'silence', 'forgiveness'],
-      focus: 'center', photos: 9, captions: [],
+      focus: 'center', captions: [],
       video: { id: '', title: '2020 Edition' },
       links: [{ label: '2020 Edition · YouTube', url: YT }], // TODO exact video URL
       smm: '',
@@ -69,7 +69,7 @@ Since it is no longer there, how will I know why it is no longer there, where it
       taglineMM: 'သဘာဝကိုရော အချင်းချင်းကိုပါ မှီခိုနေထိုင်ကြသော လူ့အသိုင်းအဝိုင်း။',
       quote: 'They rely on each other for support.',
       themes: ['community', 'nature', 'care'],
-      focus: 'center', photos: 5, captions: [],
+      focus: 'center', captions: [],
       video: { id: '', title: 'Refreshed in 2024' },
       links: [{ label: 'Refreshed edition (2024) — coming soon', url: '' }],
       smm: '',
@@ -82,7 +82,7 @@ Since it is no longer there, how will I know why it is no longer there, where it
       taglineMM: 'လက်ဖြင့်ပြုလုပ်သော စာအုပ် — ဘဝကို ခရီးတစ်ခုအဖြစ် ဇာတ်ကြောင်းဖွဲ့ထားသည်။',
       quote: 'Representing life as a journey.',
       themes: ['handmade', 'recycled', 'exhibition'],
-      focus: 'center', photos: 5, captions: [],
+      focus: 'center', captions: [],
       video: { id: '', title: '' },
       links: [],
       smm: '',
@@ -95,7 +95,7 @@ Since it is no longer there, how will I know why it is no longer there, where it
       taglineMM: 'နှစ်ပေါင်းများစွာအကြာ လူတွေနဲ့ ပြန်ဆုံခဲ့သော ပထမဆုံးအကြိမ်။',
       quote: 'It was the first time I met people and captured moments again.',
       themes: ['people', 'artists', 'return'],
-      focus: 'center', photos: 5, captions: [],
+      focus: 'center', captions: [],
       video: { id: '', title: '' },
       links: [
         { label: 'Full story I · Facebook album', url: FB },   // TODO exact album URL
@@ -111,7 +111,7 @@ Since it is no longer there, how will I know why it is no longer there, where it
       taglineMM: 'မှတ်ဉာဏ်၊ ဝါသနာ၊ ငယ်ဘဝ — ဆွဲအားမရှိ၊ အားမရှိ။',
       quote: 'Can still feel and smell Mistakes.',
       themes: ['memory', 'childhood', 'play'],
-      focus: 'center', photos: 6, captions: [],
+      focus: 'center', captions: [],
       video: { id: '', title: '' },
       links: [],
       smm: '',
@@ -124,7 +124,7 @@ Since it is no longer there, how will I know why it is no longer there, where it
       taglineMM: 'ပြန်လည်သက်သာခြင်းနှင့် ခံနိုင်ရည်ရှိခြင်း ဇာတ်လမ်း — ရေးသားနေဆဲ။',
       quote: 'A journey of healing and resilience.',
       themes: ['healing', 'resilience', 'becoming'],
-      focus: 'center', photos: 6, captions: [],
+      focus: 'center', captions: [],
       video: { id: '', title: '' },
       links: [],
       smm: '',

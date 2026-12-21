@@ -67,6 +67,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.1rem 2.5rem;displa
 .fig.s-third{grid-column:span 2;}.fig.s-third .ph{aspect-ratio:3/4;}
 .fig:hover img{transform:scale(1.03);}
 .fig figcaption{font-size:.7rem;letter-spacing:.08em;line-height:1.7;opacity:.5;padding:.6rem 0 0;}
+.photo-state{grid-column:1/-1;font-size:.8rem;line-height:1.7;opacity:.55;padding:1rem 0;}
 
 /* PAGER */
 .pager{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid rgba(201,168,76,.1);padding:2.2rem 0 1.2rem;}
