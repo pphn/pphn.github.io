@@ -22,6 +22,9 @@ html{scroll-behavior:smooth;scroll-snap-type:y proximity;}
 body{background:var(--dark);color:var(--light);font-family:'Inter','Noto Sans Myanmar',sans-serif;overflow-x:hidden;}
 body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");}
 #progress{position:fixed;top:0;left:0;height:2px;background:var(--gold);z-index:1000;width:0;}
+#journeyTools{position:fixed;top:1rem;right:1.2rem;z-index:10001;}
+#langBtn{background:rgba(10,10,10,.75);border:1px solid rgba(201,168,76,.35);color:var(--gold);font:inherit;font-size:.62rem;letter-spacing:.2em;padding:.45rem .8rem;cursor:pointer;}
+#langBtn:hover{background:rgba(201,168,76,.2);}
 #dots{position:fixed;right:1.6rem;top:50%;transform:translateY(-50%);z-index:500;display:flex;flex-direction:column;gap:.9rem;}
 .dot{width:6px;height:6px;border-radius:50%;background:rgba(201,168,76,.25);cursor:pointer;transition:.4s;}
 .dot.active{background:var(--gold);transform:scale(1.5);}
@@ -138,22 +141,23 @@ section{min-height:100vh;scroll-snap-align:start;position:relative;display:flex;
 <body>
 <div id="progress"></div>
 <div id="dots"></div>
-<a id="skip" href="index.html">Skip → Enter Site</a>
+<div id="journeyTools"><button id="langBtn" onclick="toggleLang()">မြန်မာ</button></div>
+<a id="skip" href="index.html" data-mm="ကျော်ရန် → ဝဘ်ဆိုက်သို့">Skip → Enter Site</a>
 
 <div id="preloader">
   <div class="pre-name"><span>p</span><span>p</span><span>h</span><span>n</span></div>
-  <div class="pre-sub">Documentary Photographer · Yangon, Myanmar</div>
+  <div class="pre-sub" data-mm="မှတ်တမ်းဓာတ်ပုံဆရာ · ရန်ကုန်၊ မြန်မာ">Documentary Photographer · Yangon, Myanmar</div>
   <div class="pre-line"></div>
-  <div class="pre-hint" onclick="dismissPreloader()"><span>▶</span> Begin the journey</div>
+  <div class="pre-hint" onclick="dismissPreloader()"><span>▶</span> <span data-mm="ခရီးစဉ်ကို စတင်ပါ">Begin the journey</span></div>
 </div>
 
 <section id="s1">
   <div class="s1-bg"></div>
   <div class="s1-content">
-    <p class="chapter fade-up">Chapter 01 — Origin</p>
-    <h1 class="s1-title fade-up">He holds<br>an old <em>map.</em></h1>
+    <p class="chapter fade-up" data-mm="အခန်း ၀၁ — အစပြုရာ">Chapter 01 — Origin</p>
+    <h1 class="s1-title fade-up" data-mm="သူ့လက်ထဲမှာ<br>မြေပုံဟောင်းတစ်ခု <em>ရှိတယ်။</em>">He holds<br>an old <em>map.</em></h1>
     <div class="divider"></div>
-    <p class="s1-body fade-up">Excited for the adventure it brings.<br>Sunlight shines through the jungle,<br>showing the humid air.<br><br>As an explorer, he wants to discover new things.<br>But he thinks —<br><span class="gold-i">can he really explore if he keeps questioning himself?</span></p>
+    <p class="s1-body fade-up" data-mm="ဒီမြေပုံက ခေါ်ဆောင်လာမယ့် စွန့်စားခန်းကို စိတ်လှုပ်ရှားနေတယ်။<br>တောအုပ်ကို ဖြတ်သန်းလာတဲ့ နေရောင်က<br>စိုစွတ်တဲ့လေထုကို ဖော်ပြနေတယ်။<br><br>စူးစမ်းသူတစ်ယောက်အနေနဲ့ အသစ်အဆန်းတွေကို ရှာဖွေချင်တယ်။<br>ဒါပေမယ့် သူတွေးမိတယ် —<br><span class='gold-i'>ကိုယ့်ကိုယ်ကို အမြဲမေးခွန်းထုတ်နေရင် တကယ်စူးစမ်းနိုင်ပါ့မလား။</span>">Excited for the adventure it brings.<br>Sunlight shines through the jungle,<br>showing the humid air.<br><br>As an explorer, he wants to discover new things.<br>But he thinks —<br><span class="gold-i">can he really explore if he keeps questioning himself?</span></p>
   </div>
 </section>
 
@@ -171,9 +175,9 @@ section{min-height:100vh;scroll-snap-align:start;position:relative;display:flex;
       <img src="photos/misty-mountains.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"/>
     </div>
     <div class="s2-text">
-      <p class="year-marker fade-up">Irrawaddy River → Yangon</p>
-      <blockquote class="pull-quote fade-up">Born near the <em>Irrawaddy.</em><br>Raised in Yangon.<br>Preferred playing on <em>streets</em><br>over sitting in classrooms.</blockquote>
-      <p class="body-text fade-up">He studied Geography at Yangon University from 2015 — and spent every spare weekend with the hiking and mountaineering clubs. By the time anyone called him a photographer, he had wandered more than forty towns and climbed 23 mountains above 3,000 feet.</p>
+      <p class="year-marker fade-up" data-mm="ဧရာဝတီမြစ် → ရန်ကုန်">Irrawaddy River → Yangon</p>
+      <blockquote class="pull-quote fade-up" data-mm="ဧရာဝတီမြစ်နားမှာ <em>မွေးဖွားခဲ့တယ်။</em><br>ရန်ကုန်မှာ ကြီးပြင်းခဲ့တယ်။<br>စာသင်ခန်းထဲထက် <em>လမ်းပေါ်မှာ</em><br>ကစားရတာကို ပိုနှစ်သက်ခဲ့တယ်။">Born near the <em>Irrawaddy.</em><br>Raised in Yangon.<br>Preferred playing on <em>streets</em><br>over sitting in classrooms.</blockquote>
+      <p class="body-text fade-up" data-mm="၂၀၁၅ ခုနှစ်ကစပြီး ရန်ကုန်တက္ကသိုလ်မှာ ပထဝီဝင်ဘာသာရပ်ကို သင်ယူခဲ့တယ် — အားလပ်ရက်တိုင်းလိုလိုမှာ တောင်တက်အသင်းတွေနဲ့ အချိန်ကုန်ဆုံးခဲ့တယ်။ ဓာတ်ပုံဆရာလို့ ခေါ်ကြတဲ့အချိန်မှာ မြို့နယ်ပေါင်း ၄၀ ကျော်ကို လှည့်လည်ခဲ့ပြီး ပေ ၃,၀၀၀ ကျော်မြင့်တဲ့ တောင် ၂၃ လုံးကို တက်ခဲ့ပြီးပါပြီ။">He studied Geography at Yangon University from 2015 — and spent every spare weekend with the hiking and mountaineering clubs. By the time anyone called him a photographer, he had wandered more than forty towns and climbed 23 mountains above 3,000 feet.</p>
     </div>
   </div>
 </section>
@@ -181,101 +185,129 @@ section{min-height:100vh;scroll-snap-align:start;position:relative;display:flex;
 <section id="s3">
   <div class="big-year">2017</div>
   <div class="s3-center fade-up">
-    <p class="chapter">Chapter 02 — The First Frame</p>
+    <p class="chapter" data-mm="အခန်း ၀၂ — ပထမဆုံးပုံရိပ်">Chapter 02 — The First Frame</p>
     <div class="divider"></div>
-    <blockquote class="s3-quote">"A camera arrived as a gift.<br>He didn't know it was also<br><span class="gold-i">a way to ask questions</span><br>he couldn't speak aloud."</blockquote>
-    <p class="s3-sub">2017. A Nikon D3400 and the streets of Yangon. He pointed it at the things the world was ignoring — and found he was documenting his own attempt to understand it.</p>
+    <blockquote class="s3-quote" data-mm="“ကင်မရာတစ်လုံးကို လက်ဆောင်ရခဲ့တယ်။<br>အဲဒါဟာ <span class='gold-i'>အသံထွက်မမေးနိုင်တဲ့ မေးခွန်းတွေကို</span><br>မေးနိုင်တဲ့နည်းလမ်းတစ်ခုလည်း ဖြစ်မှန်း<br>သူမသိခဲ့ဘူး။”">"A camera arrived as a gift.<br>He didn't know it was also<br><span class="gold-i">a way to ask questions</span><br>he couldn't speak aloud."</blockquote>
+    <p class="s3-sub" data-mm="၂၀၁၇။ Nikon D3400 တစ်လုံးနဲ့ ရန်ကုန်လမ်းများ။ ကမ္ဘာက လျစ်လျူရှုထားတဲ့အရာတွေကို သူကင်မရာနဲ့ ချိန်ရွယ်ခဲ့တယ် — နောက်ဆုံးမှာ ကိုယ့်ကိုယ်ကို နားလည်ဖို့ ကြိုးစားနေတဲ့အကြောင်းကို မှတ်တမ်းတင်နေခဲ့မှန်း သိလာခဲ့တယ်။">2017. A Nikon D3400 and the streets of Yangon. He pointed it at the things the world was ignoring — and found he was documenting his own attempt to understand it.</p>
   </div>
 </section>
 
 <section id="s4">
   <div class="s4-full">
     <div class="s4-left">
-      <p class="chapter fade-up">Chapter 03 — Light</p>
-      <h2 class="s4-title fade-up">Light is not<br>the tool.<br>It is the <em>subject.</em></h2>
-      <p class="body-text fade-up">A shaft cutting a cigarette in two. A warm door burning gold in the cold night. Leaf shadows drawing themselves on a white wall. pphn finds the moment light becomes a confession — something the world didn't mean to reveal.</p>
+      <p class="chapter fade-up" data-mm="အခန်း ၀၃ — အလင်း">Chapter 03 — Light</p>
+      <h2 class="s4-title fade-up" data-mm="အလင်းဟာ<br>ကိရိယာမဟုတ်ဘူး။<br><em>အကြောင်းအရာပါ။</em>">Light is not<br>the tool.<br>It is the <em>subject.</em></h2>
+      <p class="body-text fade-up" data-mm="စီးကရက်ကို နှစ်ပိုင်းဖြတ်သွားတဲ့ အလင်းတန်း။ အေးစက်တဲ့ညမှာ ရွှေရောင်တောက်နေတဲ့ တံခါးတစ်ချပ်။ နံရံဖြူပေါ်မှာ ကိုယ်တိုင်ပုံဖော်နေတဲ့ သစ်ရွက်အရိပ်တွေ။ အလင်းက ဝန်ခံချက်တစ်ခုလို ဖြစ်သွားတဲ့အခိုက်အတန့်ကို pphn ရှာဖွေတယ် — ကမ္ဘာကြီးက မဖော်ပြချင်ခဲ့တဲ့အရာတစ်ခုကို။">A shaft cutting a cigarette in two. A warm door burning gold in the cold night. Leaf shadows drawing themselves on a white wall. pphn finds the moment light becomes a confession — something the world didn't mean to reveal.</p>
       <div class="divider" style="margin:1.5rem 0;"></div>
-      <p class="body-text gold-i fade-up" style="opacity:.7">"Shadow is not absence.<br>Shadow is the photograph."</p>
+      <p class="body-text gold-i fade-up" style="opacity:.7" data-mm="“အရိပ်ဟာ မရှိခြင်းမဟုတ်ဘူး။<br>အရိပ်ကိုယ်တိုင်က ဓာတ်ပုံပါ။”">"Shadow is not absence.<br>Shadow is the photograph."</p>
     </div>
     <div class="s4-right">
-      <div class="s4-cell"><img src="photos/golden-door.jpg" alt="Golden door in low light" loading="lazy" decoding="async" onerror="this.remove()"/><span class="s4-label">Warm against cold</span></div>
-      <div class="s4-cell"><img src="photos/bnw-cigarette.jpg" alt="Cigarette in a shaft of light" loading="lazy" decoding="async" onerror="this.remove()"/><span class="s4-label">Shaft · shadow · stillness</span></div>
+      <div class="s4-cell"><img src="photos/golden-door.jpg" alt="Golden door in low light" loading="lazy" decoding="async" onerror="this.remove()"/><span class="s4-label" data-mm="အေးစက်မှုကြားက နွေးထွေးမှု">Warm against cold</span></div>
+      <div class="s4-cell"><img src="photos/bnw-cigarette.jpg" alt="Cigarette in a shaft of light" loading="lazy" decoding="async" onerror="this.remove()"/><span class="s4-label" data-mm="အလင်းတန်း · အရိပ် · ငြိမ်သက်မှု">Shaft · shadow · stillness</span></div>
     </div>
   </div>
 </section>
 
 <section id="s5">
   <div class="pw">
-    <p class="chapter fade-up">Chapter 04 — The Work</p>
-    <h2 class="fade-up">Seven journeys.<br><em>One obsession.</em></h2>
+    <p class="chapter fade-up" data-mm="အခန်း ၀၄ — လက်ရာများ">Chapter 04 — The Work</p>
+    <h2 class="fade-up" data-mm="ခရီးစဉ်ခုနစ်ခု။<br><em>စိတ်ဝင်စားမှုတစ်ခုတည်း။</em>">Seven journeys.<br><em>One obsession.</em></h2>
     <div id="worksList"></div>
-    <a class="pw-more fade-up" href="projects.html">Read every project in full →</a>
+    <a class="pw-more fade-up" href="projects.html" data-mm="စီမံကိန်းအားလုံးကို အသေးစိတ်ဖတ်ရန် →">Read every project in full →</a>
   </div>
 </section>
 
 <section id="s6">
   <div class="manifesto">
-    <p class="chapter">Chapter 05 — The Truth</p>
+    <p class="chapter" data-mm="အခန်း ၀၅ — အမှန်တရား">Chapter 05 — The Truth</p>
     <div id="mLines">
-      <div class="m-line">"He just wants to explore</div>
-      <div class="m-line em">the limit of human being.</div>
-      <div class="m-line" style="margin-top:1rem;">Just because he never</div>
-      <div class="m-line em">trusts himself really.</div>
-      <div class="m-line" style="margin-top:1rem;">How far</div>
-      <div class="m-line em" style="font-size:clamp(1.5rem,5vw,3.5rem);">can he go?"</div>
+      <div class="m-line" data-mm="“သူက စူးစမ်းချင်ရုံပါပဲ">"He just wants to explore</div>
+      <div class="m-line em" data-mm="လူသားဖြစ်တည်မှုရဲ့ အကန့်အသတ်ကို။">the limit of human being.</div>
+      <div class="m-line" style="margin-top:1rem;" data-mm="သူ့ကိုယ်သူ တကယ်">Just because he never</div>
+      <div class="m-line em" data-mm="ယုံကြည်မှုမရှိလို့ပဲ။">trusts himself really.</div>
+      <div class="m-line" style="margin-top:1rem;" data-mm="သူ ဘယ်လောက်ဝေးဝေး">How far</div>
+      <div class="m-line em" style="font-size:clamp(1.5rem,5vw,3.5rem);" data-mm="သွားနိုင်မလဲ။”">can he go?"</div>
     </div>
-    <p class="m-sig" id="mSig">— pphn, Yangon</p>
+    <p class="m-sig" id="mSig" data-mm="— pphn၊ ရန်ကုန်">— pphn, Yangon</p>
   </div>
 </section>
 
 <section id="s7">
   <div class="enter-bg"></div>
   <div class="enter-content">
-    <p class="chapter fade-up">You've seen the beginning.</p>
+    <p class="chapter fade-up" data-mm="အစကို မြင်တွေ့ခဲ့ပြီးပါပြီ။">You've seen the beginning.</p>
     <div class="divider"></div>
-    <h2 class="enter-title fade-up">Now enter<br>the <em>world.</em></h2>
-    <p class="enter-sub fade-up">Explore the full portfolio, the seven projects, and the ongoing work of a documentary photographer from Myanmar who never stopped moving forward.</p>
+    <h2 class="enter-title fade-up" data-mm="အခုတော့<br><em>ကမ္ဘာထဲကို</em> ဝင်လာပါ။">Now enter<br>the <em>world.</em></h2>
+    <p class="enter-sub fade-up" data-mm="မှတ်တမ်းဓာတ်ပုံဆရာတစ်ဦးအဖြစ် ဆက်လက်လျှောက်လှမ်းနေသော မြန်မာနိုင်ငံမှ ဓာတ်ပုံဆရာတစ်ဦးရဲ့ လက်ရာများ၊ စီမံကိန်းခုနစ်ခုနှင့် ဆက်လက်ဖန်တီးနေသော အလုပ်များကို လေ့လာကြည့်ပါ။">Explore the full portfolio, the seven projects, and the ongoing work of a documentary photographer from Myanmar who never stopped moving forward.</p>
     <div class="fade-up">
-      <a href="index.html" class="enter-btn filled">Enter the portfolio →</a>
-      <a href="projects.html" class="enter-btn ghost">The seven projects →</a>
+      <a href="index.html" class="enter-btn filled" data-mm="ဓာတ်ပုံစုစည်းမှုသို့ ဝင်ရန် →">Enter the portfolio →</a>
+      <a href="projects.html" class="enter-btn ghost" data-mm="စီမံကိန်းခုနစ်ခု →">The seven projects →</a>
     </div>
-    <p class="fade-up" style="margin-top:2rem;font-family:var(--serif);font-style:italic;font-size:.9rem;color:rgba(201,168,76,.4);">"ကြိုဆိုပါတယ် ၂၀၇၉"</p>
-    <p class="fade-up" style="margin-top:2.5rem;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;opacity:.25;">© 2026 pphn — Pyae Phyo Htet Naing</p>
+    <p class="fade-up" style="margin-top:2rem;font-family:var(--serif);font-style:italic;font-size:.9rem;color:rgba(201,168,76,.4);" data-mm="“ကြိုဆိုပါတယ် ၂၀၇၉”">"Welcome, 2079"</p>
+    <p class="fade-up" style="margin-top:2.5rem;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;opacity:.25;" data-mm="© ၂၀၂၆ pphn — Pyae Phyo Htet Naing">© 2026 pphn — Pyae Phyo Htet Naing</p>
   </div>
 </section>
 
 <script>
 /* Seven main projects — same order and slugs as index.html and projects.html */
 const WORKS = [
- ['nothing-is-something','2019','Nothing is Something','Photo Essay · Yangon','Made at night, when everyone else was asleep. The nights became his own world — a place to think without interruption, and to imagine what loneliness looks like.'],
- ['ihnttw','2020','ihnttw','Photo Series · Yangon','I do forgive others, but not myself. A series about silence, memory, and what is left when only the events remain.'],
- ['thabarwa','2021','thabarwa','Photo Series · Thanlyin','A community that depends on nature to survive — the elderly, the displaced, the disabled — leaning on one another. The final project of the CDPP21 program.'],
- ['actionless-action','2022','actionless action','Handmade Storyboard · Bagan','A handmade book from recycled materials, shown at the Bagan Exhibition. Life as a journey, storyboarded by hand.'],
- ['arf','2022','ARF','Photo Story · Bagan','After years of sleepless nights and closed doors: over a hundred artists in one place, and the first time he met people and captured moments again.'],
- ['a-space','2023','A space','Exploration · Yangon','Memory, hobby, childhood. No gravity, no force — and still able to feel and smell mistakes.'],
- ['swim-through-the-mess','2024','Swim Through the Mess','Photo Series · Developing','A photographer rebuilds after a run of hard years — a story of healing and resilience, still being developed.']
+ {slug:'nothing-is-something',year:'2019',title:'Nothing is Something',type:'Photo Essay · Yangon',typeMM:'ဓာတ်ပုံဆောင်းပါး · ရန်ကုန်',en:'Made at night, when everyone else was asleep. The nights became his own world — a place to think without interruption, and to imagine what loneliness looks like.',mm:'လူတိုင်းအိပ်ပျော်နေချိန် ညဘက်တွင် ရိုက်ကူးခဲ့သည်။ ညများသည် သူ့ကိုယ်ပိုင်ကမ္ဘာ ဖြစ်လာခဲ့ပြီး အနှောင့်အယှက်မရှိ တွေးတောကာ အထီးကျန်မှုကို ပုံဖော်နိုင်သည့် နေရာတစ်ခု ဖြစ်ခဲ့သည်။'},
+ {slug:'ihnttw',year:'2020',title:'ihnttw',type:'Photo Series · Yangon',typeMM:'ဓာတ်ပုံစီးရီး · ရန်ကုန်',en:'I do forgive others, but not myself. A series about silence, memory, and what is left when only the events remain.',mm:'သူများကို ခွင့်လွှတ်နိုင်ပေမယ့် ကိုယ့်ကိုယ်ကိုတော့ မခွင့်လွှတ်နိုင်ဘူး။ တိတ်ဆိတ်မှု၊ မှတ်ဉာဏ်နဲ့ အဖြစ်အပျက်တွေချည်းသာ ကျန်ရစ်တဲ့အခါ ဘာတွေကျန်ခဲ့သလဲဆိုတဲ့အကြောင်း စီးရီးတစ်ခု။'},
+ {slug:'thabarwa',year:'2021',title:'thabarwa',type:'Photo Series · Thanlyin',typeMM:'ဓာတ်ပုံစီးရီး · သန်လျင်',en:'A community that depends on nature to survive — the elderly, the displaced, the disabled — leaning on one another. The final project of the CDPP21 program.',mm:'သဘာဝကို မှီခိုအသက်ရှင်နေကြတဲ့ သက်ကြီးရွယ်အိုများ၊ နေရပ်စွန့်ခွာရသူများနဲ့ မသန်စွမ်းသူများ — အချင်းချင်း မှီခိုနေကြတဲ့ လူ့အသိုင်းအဝိုင်းတစ်ခု။ CDPP21 အစီအစဉ်ရဲ့ နောက်ဆုံးစီမံကိန်း။'},
+ {slug:'actionless-action',year:'2022',title:'actionless action',type:'Handmade Storyboard · Bagan',typeMM:'လက်လုပ်ဇာတ်ကြောင်း · ပုဂံ',en:'A handmade book from recycled materials, shown at the Bagan Exhibition. Life as a journey, storyboarded by hand.',mm:'ပြန်လည်အသုံးပြုထားသော ပစ္စည်းများဖြင့် လက်လုပ်ပြုလုပ်ထားသည့် စာအုပ်ကို ပုဂံပြပွဲတွင် ပြသခဲ့သည်။ ဘဝခရီးစဉ်ကို လက်ဖြင့် ပုံရိပ်ဇာတ်ကြောင်းဖွဲ့ထားသည်။'},
+ {slug:'arf',year:'2022',title:'ARF',type:'Photo Story · Bagan',typeMM:'ဓာတ်ပုံဇာတ်လမ်း · ပုဂံ',en:'After years of sleepless nights and closed doors: over a hundred artists in one place, and the first time he met people and captured moments again.',mm:'အိပ်မပျော်တဲ့ညများနဲ့ အပြင်မထွက်ခဲ့ရတဲ့နှစ်များအပြီး — အနုပညာရှင်တစ်ရာကျော်ကို တစ်နေရာတည်းမှာ တွေ့ဆုံခဲ့ပြီး လူတွေနဲ့ ပြန်ဆုံကာ အခိုက်အတန့်တွေကို ပြန်လည်ရိုက်ကူးနိုင်ခဲ့တဲ့ ပထမဆုံးအကြိမ်။'},
+ {slug:'a-space',year:'2023',title:'A space',type:'Exploration · Yangon',typeMM:'စူးစမ်းမှု · ရန်ကုန်',en:'Memory, hobby, childhood. No gravity, no force — and still able to feel and smell mistakes.',mm:'မှတ်ဉာဏ်၊ ဝါသနာ၊ ငယ်ဘဝ။ ဆွဲအားမရှိ၊ အားမရှိ — ဒါပေမယ့် အမှားတွေကို ခံစားပြီး အနံ့ရနေဆဲ။'},
+ {slug:'swim-through-the-mess',year:'2024',title:'Swim Through the Mess',type:'Photo Series · Developing',typeMM:'ဓာတ်ပုံစီးရီး · ဆက်လက်ဖန်တီးနေဆဲ',en:'A photographer rebuilds after a run of hard years — a story of healing and resilience, still being developed.',mm:'ခက်ခဲတဲ့နှစ်များအပြီး ပြန်လည်တည်ဆောက်နေတဲ့ ဓာတ်ပုံဆရာတစ်ဦး — ပြန်လည်သက်သာလာခြင်းနဲ့ ကြံ့ကြံ့ခံနိုင်ခြင်းအကြောင်း၊ ဆက်လက်ဖန်တီးနေဆဲ ဇာတ်လမ်း။'}
 ];
-document.getElementById('worksList').innerHTML = WORKS.map((w, i) => `
-  <a class="pw-item fade-up" href="project/${w[0]}.html">
+let isMM = localStorage.getItem('pphn_lang') === 'mm';
+let fadeObserver = null;
+const L = (en, mm) => isMM && mm ? mm : en;
+document.querySelectorAll('[data-mm]').forEach(el => {
+  if(!el.hasAttribute('data-en')) el.setAttribute('data-en', el.innerHTML);
+});
+function renderWorks(){
+  document.getElementById('worksList').innerHTML = WORKS.map((w, i) => `
+  <a class="pw-item fade-up" href="project/${w.slug}.html">
     <div class="pw-num">${String(i + 1).padStart(2, '0')}</div>
     <div>
-      <div class="pw-year">${w[1]}</div>
-      <div class="pw-title">${w[2]}</div>
-      <div class="pw-desc">${w[4]}</div>
-      <span class="pw-tag">${w[3]}</span>
+      <div class="pw-year">${w.year}</div>
+      <div class="pw-title">${w.title}</div>
+      <div class="pw-desc">${L(w.en,w.mm)}</div>
+      <span class="pw-tag">${L(w.type,w.typeMM)}</span>
     </div>
-    <div class="pw-thumb"><img src="photos/projects/${w[0]}/cover.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"/></div>
+    <div class="pw-thumb"><img src="photos/projects/${w.slug}/cover.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"/></div>
   </a>`).join('');
+  if(fadeObserver) document.querySelectorAll('#worksList .fade-up').forEach(el => fadeObserver.observe(el));
+}
+function applyLang(){
+  document.documentElement.lang = isMM ? 'my' : 'en';
+  document.getElementById('langBtn').textContent = isMM ? 'English' : 'မြန်မာ';
+  document.getElementById('langBtn').setAttribute('aria-label', isMM ? 'Switch to English' : 'မြန်မာဘာသာသို့ ပြောင်းရန်');
+  document.title = isMM ? 'pphn — ခရီးစဉ်' : 'pphn — A Journey';
+  document.querySelectorAll('[data-mm]').forEach(el => { el.innerHTML = el.getAttribute(isMM ? 'data-mm' : 'data-en'); });
+  renderWorks();
+  const labels = isMM
+    ? ['မူလအစ','ဧရာဝတီ','ကင်မရာ','အလင်း','စီမံကိန်းများ','အတွေးအမြင်','ဝင်ရောက်ရန်']
+    : ['Origin','Irrawaddy','The Camera','Light','Projects','Manifesto','Enter'];
+  document.querySelectorAll('.dot').forEach((dot, i) => { dot.title = labels[i]; dot.setAttribute('aria-label', labels[i]); });
+}
+function toggleLang(){
+  isMM = !isMM;
+  localStorage.setItem('pphn_lang', isMM ? 'mm' : 'en');
+  applyLang();
+}
+applyLang();
 
 /* sections + dots */
 const sections = ['s1','s2','s3','s4','s5','s6','s7'];
-const labels = ['Origin','Irrawaddy','The Camera','Light','Projects','Manifesto','Enter'];
 const dotsEl = document.getElementById('dots');
 sections.forEach((id, i) => {
-  const d = document.createElement('div'); d.className = 'dot'; d.title = labels[i];
+  const d = document.createElement('div'); d.className = 'dot'; d.setAttribute('role', 'button'); d.tabIndex = 0;
   d.onclick = () => document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  d.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); d.click(); } };
   dotsEl.appendChild(d);
 });
+applyLang();
 
 /* preloader */
 function dismissPreloader(){
@@ -286,6 +318,7 @@ window.addEventListener('load', () => setTimeout(dismissPreloader, 3200));
 
 /* reveal on scroll */
 const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis'); }), {threshold:.12});
+fadeObserver = io;
 document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
 
 /* manifesto — lines appear one by one */

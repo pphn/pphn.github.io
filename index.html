@@ -26,7 +26,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 button{font-family:inherit;}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.1rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;background:linear-gradient(to bottom,rgba(10,10,10,.95),transparent);}
+body>nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.1rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;background:linear-gradient(to bottom,rgba(10,10,10,.95),transparent);}
 .logo,.nav-tools{position:relative;z-index:3;}
 .logo{font-family:var(--serif);font-size:1.5rem;letter-spacing:.2em;color:var(--gold);text-decoration:none;}
 .nav-links{display:flex;gap:1.8rem;list-style:none;align-items:center;z-index:2;}
@@ -117,6 +117,9 @@ h1.hero-name em{font-style:italic;color:var(--gold);}
 .gallery-controls{display:flex;align-items:center;gap:.6rem 1.2rem;margin-top:1.2rem;flex-wrap:wrap;justify-content:center;}
 .gc-filter{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;opacity:.4;cursor:pointer;transition:.3s;padding:.35rem .7rem;border:1px solid transparent;background:none;color:var(--light);}
 .gc-filter:hover,.gc-filter.active{opacity:1;color:var(--gold);border-color:rgba(201,168,76,.3);}
+.gc-sort{display:flex;align-items:center;gap:.5rem;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;opacity:.55;}
+.gc-sort select{background:var(--dark);border:1px solid rgba(201,168,76,.25);color:var(--light);font:inherit;padding:.4rem .55rem;}
+.gc-note{width:100%;font-size:.56rem;letter-spacing:.12em;opacity:.35;text-align:center;}
 .gc-meta{font-size:.6rem;letter-spacing:.2em;opacity:.3;text-transform:uppercase;width:100%;text-align:center;}
 .gc-meta b{color:var(--gold);font-weight:400;opacity:1;}
 .masonry{columns:3;gap:.8rem;margin-top:2rem;}
@@ -136,7 +139,7 @@ h1.hero-name em{font-style:italic;color:var(--gold);}
 @media(hover:none){.photo-actions{transform:none;padding-top:1rem;}}
 
 /* LIGHTBOX */
-.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:1000;display:none;align-items:center;justify-content:center;flex-direction:column;touch-action:pan-y;}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:99;display:none;align-items:center;justify-content:center;flex-direction:column;touch-action:pan-y;}
 .lightbox.open{display:flex;}
 .lb-img-wrap{max-width:92vw;max-height:74vh;display:flex;}
 .lb-img-wrap img{max-width:92vw;max-height:74vh;object-fit:contain;}
@@ -165,8 +168,7 @@ h1.hero-name em{font-style:italic;color:var(--gold);}
 .shop-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
 .shop-name{font-family:var(--serif);font-size:1rem;margin-bottom:.3rem;}
 .shop-type{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;opacity:.4;margin-bottom:.6rem;}
-.shop-foot{display:flex;justify-content:space-between;align-items:center;}
-.shop-price{font-size:.8rem;color:var(--gold);opacity:.8;}
+.shop-foot{display:flex;justify-content:flex-end;align-items:center;}
 .shop-enq{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);background:none;border:none;border-bottom:1px solid rgba(201,168,76,.3);cursor:pointer;padding-bottom:.15rem;}
 
 /* ENQUIRE */
@@ -202,7 +204,7 @@ footer{border-top:1px solid rgba(201,168,76,.08);padding:1.8rem 2.5rem;display:f
 @media(hover:none){#hero{cursor:auto;}.hero-cursor,.hero-cursor-ring,.tl-arrow{display:none;}}
 @media(max-width:900px){.pd-inner{grid-template-columns:1fr;gap:1.2rem;}.pd-year-big{font-size:2.6rem;}}
 @media(max-width:768px){
-  nav{padding:.9rem 1.2rem;}
+  body>nav{padding:.9rem 1.2rem;}
   .menu-btn{display:block;}
   .nav-links{position:fixed;inset:0;background:rgba(10,10,10,.98);flex-direction:column;justify-content:center;gap:2rem;transform:translateY(-100%);transition:transform .4s;}
   .nav-links.open{transform:none;}
@@ -299,12 +301,20 @@ footer{border-top:1px solid rgba(201,168,76,.08);padding:1.8rem 2.5rem;display:f
       <p class="section-label" data-mm="ဓာတ်ပုံများ · ၂၀၂၄">Visual Images · 2024</p>
       <h2 class="section-title" data-mm="ဓာတ်ပုံပြခန်း">The Gallery</h2>
       <div class="gallery-controls">
-        <button class="gc-filter active" onclick="filterGallery(this,'all')" data-mm="အားလုံး">All</button>
-        <button class="gc-filter" onclick="filterGallery(this,'bnw')">B&amp;W</button>
-        <button class="gc-filter" onclick="filterGallery(this,'color')" data-mm="အရောင်">Color</button>
-        <button class="gc-filter" onclick="filterGallery(this,'street')" data-mm="လမ်းမပေါ်">Street</button>
-        <button class="gc-filter" onclick="filterGallery(this,'light')" data-mm="အလင်းအမှောင်">Light &amp; Shadow</button>
+        <button class="gc-filter active" aria-pressed="true" onclick="filterGallery(this,'all')" data-mm="အားလုံး">All</button>
+        <button class="gc-filter" aria-pressed="false" onclick="filterGallery(this,'bnw')" data-mm="အဖြူအမည်း">Black &amp; White</button>
+        <button class="gc-filter" aria-pressed="false" onclick="filterGallery(this,'color')" data-mm="အရောင်">Color</button>
+        <button class="gc-filter" aria-pressed="false" onclick="filterGallery(this,'street')" data-mm="လမ်းမပေါ်">Street</button>
+        <button class="gc-filter" aria-pressed="false" onclick="filterGallery(this,'light')" data-mm="အလင်းနှင့်အရိပ်">Light &amp; Shadow</button>
+        <label class="gc-sort"><span data-mm="စီရန်">Sort</span>
+          <select id="gallerySort" onchange="sortGallery(this.value)">
+            <option value="featured" data-mm="ရွေးချယ်ထားသော အစီအစဉ်">Featured order</option>
+            <option value="az" data-mm="အမည်အလိုက် (က–အ)">Name (A–Z)</option>
+            <option value="za" data-mm="အမည်အလိုက် (အ–က)">Name (Z–A)</option>
+          </select>
+        </label>
         <div class="gc-meta"><span id="gcTotal"></span> &nbsp;·&nbsp; <b id="totalLikesCount"></b></div>
+        <p class="gc-note" data-mm="အဖြူအမည်းနှင့် အရောင်သည် ပုံဖော်မှုအမျိုးအစားများဖြစ်ပြီး၊ လမ်းမပေါ်နှင့် အလင်းနှင့်အရိပ်သည် အကြောင်းအရာအလိုက် ကိုယ်တိုင်သတ်မှတ်ထားသော အမျိုးအစားများဖြစ်သည်။">B&amp;W and Color describe image treatment; Street and Light &amp; Shadow are manually curated themes.</p>
       </div>
     </div>
     <div class="masonry reveal" id="masonry"></div>
@@ -317,15 +327,15 @@ footer{border-top:1px solid rgba(201,168,76,.08);padding:1.8rem 2.5rem;display:f
     <p class="section-label" data-mm="ထုတ်ဝေမှုများနှင့် ပစ္စည်းများ">Editions &amp; Objects</p>
     <h2 class="section-title" data-mm="ဆိုင်">The Shop</h2>
     <p class="shop-intro" data-mm="ဒစ်ဂျစ်တယ် နံရံပုံများ၊ ပုံနှိပ်ထုတ်ဝေမှုများ၊ ခွက်များ၊ အိတ်များ၊ မှတ်စုစာအုပ်များနှင့် မှာယူဖန်တီးသော အနုပညာလက်ရာများ။ ပစ္စည်းတိုင်းတွင် ဇာတ်လမ်းတစ်ခုစီ ပါဝင်သည်။">Limited edition digital wallpapers, art prints, mugs, tote bags, notebooks and custom artworks. Each piece carries a story.</p>
-    <span class="shop-note" data-mm="ပြသမှုသာ · ဝယ်လိုပါက တိုက်ရိုက်ဆက်သွယ်ပါ">Showcase · to request a piece, write to me directly</span>
+    <span class="shop-note" data-mm="ပြသရန်သာ · အွန်လိုင်းဆိုင်မရှိပါ · ပစ္စည်းရရှိနိုင်မှုကို အီးမေးလ်ဖြင့် မေးမြန်းပါ">Showcase only · no online store · email to ask about availability</span>
   </div>
   <div class="shop-grid reveal">
-    <div class="shop-card" style="--c2:#141008;" onclick="setEnquiry('Buy a piece / print','mount popa — Mug')"><div class="shop-img"><img src="photos/mount-popa-mug.jpg" alt="mount popa mug" loading="lazy" decoding="async"/></div><div class="shop-name">mount popa</div><div class="shop-type" data-mm="ခွက်">Mug</div><div class="shop-foot"><span class="shop-price">$12.14</span><button class="shop-enq" data-mm="မေးမြန်းရန်">Enquire</button></div></div>
-    <div class="shop-card" style="--c2:#0d0d14;" onclick="setEnquiry('Buy a piece / print','nothing is something — Notebook')"><div class="shop-img"><img src="photos/nothing-is-something-notebook.jpg" alt="nothing is something notebook" loading="lazy" decoding="async"/></div><div class="shop-name">nothing is something</div><div class="shop-type" data-mm="မှတ်စုစာအုပ်">Notebook</div><div class="shop-foot"><span class="shop-price">$19.94</span><button class="shop-enq" data-mm="မေးမြန်းရန်">Enquire</button></div></div>
-    <div class="shop-card" style="--c2:#0d1208;" onclick="setEnquiry('Buy a piece / print','nothing is something — Organic Tote Bag')"><div class="shop-img"><img src="photos/nothing-is-something-tote.jpg" alt="nothing is something tote bag" loading="lazy" decoding="async"/></div><div class="shop-name">nothing is something</div><div class="shop-type" data-mm="Tote အိတ်">Organic Tote Bag</div><div class="shop-foot"><span class="shop-price">$28.34</span><button class="shop-enq" data-mm="မေးမြန်းရန်">Enquire</button></div></div>
-    <div class="shop-card" style="--c2:#141008;" onclick="setEnquiry('Buy a piece / print','mount popa — Full Zip Hoodie')"><div class="shop-img"><img src="photos/mount-popa-hoodie.jpg" alt="mount popa hoodie" loading="lazy" decoding="async"/></div><div class="shop-name">mount popa</div><div class="shop-type">Full Zip Hoodie</div><div class="shop-foot"><span class="shop-price">$53.54</span><button class="shop-enq" data-mm="မေးမြန်းရန်">Enquire</button></div></div>
-    <div class="shop-card" style="--c2:#100810;" onclick="setEnquiry('Digital wallpaper','Limited Wallpaper')"><div class="shop-img"><img src="photos/limited-wallpaper.jpg" alt="limited wallpaper" loading="lazy" decoding="async"/></div><div class="shop-name" data-mm="ကန့်သတ်နံရံပုံ">Limited Wallpaper</div><div class="shop-type" data-mm="ဒစ်ဂျစ်တယ်">Digital Download</div><div class="shop-foot"><span class="shop-price" data-mm="မကြာမီ">Coming soon</span><button class="shop-enq" data-mm="မေးမြန်းရန်">Enquire</button></div></div>
-    <div class="shop-card" style="--c2:#140808;" onclick="setEnquiry('Custom artwork / commission','Custom Artwork')"><div class="shop-img"><img src="photos/custom-artwork.jpg" alt="custom artwork" loading="lazy" decoding="async"/></div><div class="shop-name" data-mm="မှာယူဖန်တီးသော ပန်းချီ">Custom Artwork</div><div class="shop-type" data-mm="မှာယူမှု">Commission</div><div class="shop-foot"><span class="shop-price" data-mm="မေးမြန်းပါ">Inquire</span><button class="shop-enq" data-mm="မေးမြန်းရန်">Enquire</button></div></div>
+    <div class="shop-card" style="--c2:#141008;" onclick="setEnquiry('Product enquiry','mount popa — Mug')"><div class="shop-img"><img src="photos/mount-popa-mug.jpg" alt="mount popa mug" loading="lazy" decoding="async"/></div><div class="shop-name">mount popa</div><div class="shop-type" data-mm="ခွက်">Mug</div><div class="shop-foot"><button class="shop-enq" data-mm="အီးမေးလ်ဖြင့် မေးမြန်းရန်">Enquire by email</button></div></div>
+    <div class="shop-card" style="--c2:#0d0d14;" onclick="setEnquiry('Product enquiry','nothing is something — Notebook')"><div class="shop-img"><img src="photos/nothing-is-something-notebook.jpg" alt="nothing is something notebook" loading="lazy" decoding="async"/></div><div class="shop-name">nothing is something</div><div class="shop-type" data-mm="မှတ်စုစာအုပ်">Notebook</div><div class="shop-foot"><button class="shop-enq" data-mm="အီးမေးလ်ဖြင့် မေးမြန်းရန်">Enquire by email</button></div></div>
+    <div class="shop-card" style="--c2:#0d1208;" onclick="setEnquiry('Product enquiry','nothing is something — Organic Tote Bag')"><div class="shop-img"><img src="photos/nothing-is-something-tote.jpg" alt="nothing is something tote bag" loading="lazy" decoding="async"/></div><div class="shop-name">nothing is something</div><div class="shop-type" data-mm="Tote အိတ်">Organic Tote Bag</div><div class="shop-foot"><button class="shop-enq" data-mm="အီးမေးလ်ဖြင့် မေးမြန်းရန်">Enquire by email</button></div></div>
+    <div class="shop-card" style="--c2:#141008;" onclick="setEnquiry('Product enquiry','mount popa — Full Zip Hoodie')"><div class="shop-img"><img src="photos/mount-popa-hoodie.jpg" alt="mount popa hoodie" loading="lazy" decoding="async"/></div><div class="shop-name">mount popa</div><div class="shop-type">Full Zip Hoodie</div><div class="shop-foot"><button class="shop-enq" data-mm="အီးမေးလ်ဖြင့် မေးမြန်းရန်">Enquire by email</button></div></div>
+    <div class="shop-card" style="--c2:#100810;" onclick="setEnquiry('Product enquiry','Limited Wallpaper')"><div class="shop-img"><img src="photos/limited-wallpaper.jpg" alt="limited wallpaper" loading="lazy" decoding="async"/></div><div class="shop-name" data-mm="ကန့်သတ်နံရံပုံ">Limited Wallpaper</div><div class="shop-type" data-mm="ဒစ်ဂျစ်တယ်">Digital Download</div><div class="shop-foot"><button class="shop-enq" data-mm="အီးမေးလ်ဖြင့် မေးမြန်းရန်">Enquire by email</button></div></div>
+    <div class="shop-card" style="--c2:#140808;" onclick="setEnquiry('Product enquiry','Custom Artwork')"><div class="shop-img"><img src="photos/custom-artwork.jpg" alt="custom artwork" loading="lazy" decoding="async"/></div><div class="shop-name" data-mm="မှာယူဖန်တီးသော ပန်းချီ">Custom Artwork</div><div class="shop-type" data-mm="မှာယူမှု">Commission</div><div class="shop-foot"><button class="shop-enq" data-mm="အီးမေးလ်ဖြင့် မေးမြန်းရန်">Enquire by email</button></div></div>
   </div>
 </section>
 
@@ -340,6 +350,7 @@ footer{border-top:1px solid rgba(201,168,76,.08);padding:1.8rem 2.5rem;display:f
       <div class="ff"><label data-mm="သင့်အီးမေးလ်">Your email</label><input type="email" id="e-email" autocomplete="email"/></div>
       <div class="ff"><label data-mm="အကြောင်းအရာ">Topic</label>
         <select id="e-topic">
+          <option value="Product enquiry" data-mm="ပစ္စည်းအကြောင်း မေးမြန်းရန်">Product enquiry</option>
           <option value="Buy a piece / print" data-mm="ပစ္စည်း / ပုံနှိပ်ဝယ်ယူရန်">Buy a piece / print</option>
           <option value="Digital wallpaper" data-mm="ဒစ်ဂျစ်တယ်နံရံပုံ">Digital wallpaper</option>
           <option value="Custom artwork / commission" data-mm="မှာယူဖန်တီးမှု">Custom artwork / commission</option>
@@ -428,7 +439,7 @@ const PHOTOS = [
  {title:'CPU',file:'cpu.jpg',h:'280px',tags:['color','street']},
  {title:'B&W Cigarette',file:'bnw-cigarette.jpg',h:'200px',tags:['bnw','light']},
  {title:'#street_is_ours',file:'street-is-ours.jpg',h:'240px',tags:['bnw','street']},
- {title:'Age of Darkness',file:'actionless-action-2.jpg',h:'300px',tags:['bnw','street']},
+ {title:'Age of Darkness',file:'actionless-action-2.jpg',h:'300px',tags:['color','street']},
  {title:'Leaf Peering',file:'leaf-peering.jpg',h:'220px',tags:['color','street']},
  {title:'Shadow Geometry',file:'shadow-geometry.jpg',h:'250px',tags:['bnw','light']},
  {title:'Night Window',file:'night-window.jpg',h:'210px',tags:['color','light']},
@@ -448,7 +459,7 @@ const PHOTOS = [
 
 /* ═════════ LANGUAGE (choice is remembered across pages) ═════════ */
 let isMM = localStorage.getItem('pphn_lang') === 'mm';
-let activeProject = -1, currentFilter = 'all', currentIndex = 0;
+let activeProject = -1, currentFilter = 'all', currentSort = 'featured', currentIndex = 0;
 
 document.querySelectorAll('[data-mm]').forEach(el => { if(!el.hasAttribute('data-en')) el.setAttribute('data-en', el.innerHTML); });
 
@@ -457,6 +468,8 @@ function applyLang(){
   document.getElementById('langBtn').textContent = isMM ? 'English' : 'မြန်မာ';
   document.querySelectorAll('[data-mm]').forEach(el => { el.innerHTML = el.getAttribute(isMM ? 'data-mm' : 'data-en'); });
   if(activeProject > -1) fillDetail(activeProject);
+  document.getElementById('gallerySort').value = currentSort;
+  if(document.getElementById('masonry').childElementCount) buildGallery(currentFilter);
 }
 function toggleLang(){ isMM = !isMM; localStorage.setItem('pphn_lang', isMM ? 'mm' : 'en'); applyLang(); }
 
@@ -511,7 +524,9 @@ function buildGallery(filter){
   const masonry = document.getElementById('masonry');
   masonry.innerHTML = '';
   const list = PHOTOS.filter(p => filter === 'all' || p.tags.includes(filter));
-  document.getElementById('gcTotal').textContent = list.length + ' photos';
+  if(currentSort === 'az') list.sort((a, b) => a.title.localeCompare(b.title));
+  if(currentSort === 'za') list.sort((a, b) => b.title.localeCompare(a.title));
+  document.getElementById('gcTotal').textContent = isMM ? list.length + ' ပုံ' : list.length + ' photos';
   list.forEach(p => {
     const idx = PHOTOS.indexOf(p), liked = isLiked(p.file), n = getHearts(p.file);
     const item = document.createElement('div');
@@ -531,8 +546,17 @@ function buildGallery(filter){
   });
 }
 function filterGallery(el, f){
-  document.querySelectorAll('.gc-filter').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.gc-filter').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-pressed', 'false');
+  });
   el.classList.add('active'); currentFilter = f; buildGallery(f);
+  el.setAttribute('aria-pressed', 'true');
+}
+function sortGallery(sort){
+  if(!['featured', 'az', 'za'].includes(sort)) return;
+  currentSort = sort;
+  buildGallery(currentFilter);
 }
 
 /* Hearts — stored per browser (localStorage). */

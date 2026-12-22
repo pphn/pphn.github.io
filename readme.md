@@ -15,8 +15,8 @@ Built with plain **HTML, CSS and vanilla JavaScript**. No frameworks, no build s
 |---|---|
 | `index.html` | Main portfolio: hero, about, project timeline, gallery, shop showcase, enquiry form |
 | `journey.html` | A short scrolling story that introduces the work before the portfolio |
-| `projects.html` | Overview of the seven main projects, plus the archive |
-| `project/<slug>.html` | One page per main project (seven in total) |
+| `projects.html` | All-projects overview and archive |
+| `project/<slug>.html` | Individual project detail page (seven in total) |
 
 ## Features
 
@@ -77,6 +77,8 @@ python -m http.server 8000
 - File names are **case-sensitive on GitHub Pages**: `Golden-Door.jpg` is not `golden-door.jpg`
 - Project detail pages automatically list `1.jpg`, `2.jpg`, `3.jpg` and so on from the matching `photos/projects/<slug>/` folder using GitHub's API. Upload the next number to `main` to add a photo; no code or photo-count edits are needed. `cover.jpg` is used as the project page's hero image and is not included in the numbered sequence.
 - `.gitkeep` is an empty placeholder file that keeps an otherwise empty folder in GitHub. Git does not store empty folders. Leave it in place or remove it after uploading photos; it is not displayed as a photo.
+- The route names are intentional: `projects.html` is the overview; `project/<slug>.html` is one project's details. Existing links use the singular `project/` path so previously shared URLs keep working.
+- Gallery categories are manually curated in the `tags` list for each photo in `index.html`. Assign exactly one treatment tag (`bnw` or `color`) and any relevant theme tags (`street`, `light`); the filter buttons use these tags. Sorting can retain the featured order or sort names A–Z / Z–A.
 
 ## Deploy (GitHub Pages)
 
